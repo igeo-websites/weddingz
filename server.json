@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "il.co.weddingz.www/public",
+  "title": "Weddingz",
+  "description": "Find wedding venues and suppliers in Israel, compare shared prices and negotiate nonbinding offers.",
+  "version": "1.3.0",
+  "websiteUrl": "https://www.weddingz.co.il/agent-docs/mcp/",
+  "icons": [{ "src": "https://www.weddingz.co.il/brand/weddingz-icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://www.weddingz.co.il/mcp" }]
+}
