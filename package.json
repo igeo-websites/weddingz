@@ -1,0 +1,47 @@
+{
+  "name": "weddingz",
+  "version": "1.0.0",
+  "description": "Official Weddingz CLI and JavaScript SDK: search wedding venues, suppliers and Hebrew planning guides in Israel.",
+  "type": "module",
+  "homepage": "https://www.weddingz.co.il/agent-docs/cli/",
+  "bugs": {
+    "email": "info@weddingz.co.il"
+  },
+  "license": "MIT",
+  "author": "Weddingz (https://www.weddingz.co.il)",
+  "keywords": [
+    "weddingz",
+    "wedding",
+    "israel",
+    "hebrew",
+    "cli",
+    "sdk",
+    "api-client"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "weddingz": "cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "cli.mjs",
+    "index.mjs",
+    "index.d.ts",
+    "weddingz.py"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/igeo-websites/weddingz.git"
+  }
+}

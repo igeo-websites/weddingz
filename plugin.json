@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "weddingz",
+  "displayName": "Weddingz",
+  "version": "1.0.0",
+  "description": "Find wedding suppliers in Israel, read Hebrew guides and compare published terms. Private offer requests require the couple's consent.",
+  "author": { "name": "Weddingz", "url": "https://www.weddingz.co.il/" },
+  "homepage": "https://www.weddingz.co.il/agent-docs/",
+  "repository": "https://github.com/igeo-websites/weddingz",
+  "privacyPolicyUrl": "https://www.weddingz.co.il/privacy/",
+  "keywords": ["wedding", "israel", "suppliers", "hebrew"]
+}
