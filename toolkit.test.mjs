@@ -30,3 +30,9 @@ test('plugin targets the documented remote and includes both skills', async () =
     assert.ok(body.startsWith('---\nname: ' + name + '\ndescription: '));
   }
 });
+test('the documentation listing is separate from the marketplace client', async () => {
+  const docs = JSON.parse(await readFile('docs-server.json'));
+  assert.equal(docs.name, 'il.co.weddingz.www/docs');
+  assert.deepEqual(docs.remotes, [{ type: 'streamable-http', url: 'https://www.weddingz.co.il/docs/mcp' }]);
+  assert.ok((await readFile('README.md', 'utf8')).includes(docs.remotes[0].url));
+});
