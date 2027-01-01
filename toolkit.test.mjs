@@ -20,12 +20,12 @@ test('CLI provides help and rejects ambiguous pagination without a request', () 
   assert.match(execFileSync(process.execPath,['cli.mjs','--help'],{encoding:'utf8'}), /weddingz search/);
   assert.throws(() => execFileSync(process.execPath,['cli.mjs','search','--cursor','x','--offset','0'],{stdio:'pipe'}), /cursor or --offset/);
 });
-test('plugin targets the documented remote and includes both skills', async () => {
+test('plugin targets the documented remote and includes the public and authorized skills', async () => {
   const load = async path => JSON.parse(await readFile(path));
   const plugin = await load('plugin.json'), mcp = await load('mcp.json');
   assert.equal(plugin.name, (await load('package.json')).name);
   assert.deepEqual(mcp.mcpServers.weddingz, (await load('server.json')).remotes[0]);
-  for (const name of ['weddingz-compare','weddingz-discovery']) {
+  for (const name of ['weddingz-compare','weddingz-discovery','weddingz-quote-review']) {
     const body = await readFile('skills/' + name + '/SKILL.md', 'utf8');
     assert.ok(body.startsWith('---\nname: ' + name + '\ndescription: '));
   }
@@ -35,4 +35,10 @@ test('the documentation listing is separate from the marketplace client', async 
   assert.equal(docs.name, 'il.co.weddingz.www/docs');
   assert.deepEqual(docs.remotes, [{ type: 'streamable-http', url: 'https://www.weddingz.co.il/docs/mcp' }]);
   assert.ok((await readFile('README.md', 'utf8')).includes(docs.remotes[0].url));
+});
+test('private quote review uses only the read permission and never submits a reply', async () => {
+  const skill = await readFile('skills/weddingz-quote-review/SKILL.md', 'utf8');
+  assert.match(skill, /offers:read/);
+  assert.match(skill, /list_offers/);
+  assert.doesNotMatch(skill, /offers:write|request_offer|counter_offer|close_offer/);
 });

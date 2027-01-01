@@ -40,7 +40,7 @@ print(client.search("צילום", type="portfolio", limit=5)["results"])
 
 ## Connect an agent
 
-Use [plugin.json](./plugin.json) with a compatible Agent Plugins client or connect a Streamable HTTP MCP client to `https://www.weddingz.co.il/mcp`. The two included skills cover [public discovery](./skills/weddingz-discovery/SKILL.md) and [package comparisons](./skills/weddingz-compare/SKILL.md). You can also install them separately.
+Use [plugin.json](./plugin.json) with a compatible Agent Plugins client or connect a Streamable HTTP MCP client to `https://www.weddingz.co.il/mcp`. The included skills cover [public discovery](./skills/weddingz-discovery/SKILL.md), [package comparisons](./skills/weddingz-compare/SKILL.md) and [private quote review](./skills/weddingz-quote-review/SKILL.md). Quote review requires the couple’s permission and only the `offers:read` scope. You can also install them separately.
 
 ```sh
 npx skills add igeo-websites/weddingz
@@ -50,7 +50,7 @@ Public discovery includes supplier terms that businesses choose to share. Privat
 
 ## Verify Weddingz integrations
 
-The [official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/il.co.weddingz.www%2Fpublic/versions/latest) lists the marketplace endpoint. Check that the host is `www.weddingz.co.il` before connecting. Both official skills are also available on [skills.sh](https://skills.sh/igeo-websites/weddingz).
+The [official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/il.co.weddingz.www%2Fpublic/versions/latest) lists the marketplace endpoint. Check that the host is `www.weddingz.co.il` before connecting. The official skills are also available on [skills.sh](https://skills.sh/igeo-websites/weddingz).
 
 For integration help alone, connect to the [documentation server](./docs-server.json) at `https://www.weddingz.co.il/docs/mcp`. It only reads the developer guides. You can try it without a Weddingz account or access to the marketplace.
 
