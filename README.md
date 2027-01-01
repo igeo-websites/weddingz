@@ -48,6 +48,21 @@ npx skills add igeo-websites/weddingz
 
 Public discovery includes supplier terms that businesses choose to share. Private negotiations require [the couple's authorization](https://www.weddingz.co.il/auth.md). Confirm each message or closure with the couple before submitting it. A listing or quote never reserves a date or makes a payment.
 
+## Verify Weddingz integrations
+
+The [official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/il.co.weddingz.www%2Fpublic/versions/latest) lists the marketplace endpoint. Check that the host is `www.weddingz.co.il` before connecting. Both official skills are also available on [skills.sh](https://skills.sh/igeo-websites/weddingz).
+
+For integration help alone, connect to the [documentation server](./docs-server.json) at `https://www.weddingz.co.il/docs/mcp`. It only reads the developer guides. You can try it without a Weddingz account or access to the marketplace.
+
+```sh
+curl -sS https://www.weddingz.co.il/docs/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_docs","arguments":{"query":"pagination"}}}'
+```
+
+Read the returned guide with `get_doc` using its `id`. The available IDs are `api`, `mcp`, `cli` and `auth`.
+
 ## Limits
 
 The public catalog allows 60 requests per minute per IP. Follow Retry-After on HTTP 429. After HTTP 409 with cursor_expired, restart the search with no cursor. See the [OpenAPI document](https://www.weddingz.co.il/openapi.json) for the full response formats.

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "il.co.weddingz.www/docs",
+  "title": "Weddingz developer documentation",
+  "description": "Search and read integration guides for the Weddingz API, MCP, OAuth, CLI and SDKs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.weddingz.co.il/agent-docs/mcp/#documentation",
+  "icons": [
+    {
+      "src": "https://www.weddingz.co.il/brand/weddingz-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.weddingz.co.il/docs/mcp"
+    }
+  ]
+}
